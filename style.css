@@ -1,0 +1,397 @@
+/* ============================================================
+   Snake · Arrow Button Edition
+   Dark arcade theme, canvas board, HUD, overlays and D-pad.
+   ============================================================ */
+
+:root {
+  --bg: #050b14;
+  --panel: rgba(16, 31, 48, 0.72);
+  --stroke: rgba(130, 205, 255, 0.14);
+  --text: #eaf6ff;
+  --muted: #87a8c2;
+  --green: #5dff9b;
+  --cyan: #41d9ff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  place-items: center;
+  padding: clamp(12px, 3vw, 32px);
+  color: var(--text);
+  font-family: "Segoe UI", Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  background:
+    radial-gradient(900px 520px at 12% -8%, rgba(65, 217, 255, 0.12), transparent 60%),
+    radial-gradient(820px 500px at 108% 6%, rgba(93, 255, 155, 0.10), transparent 60%),
+    radial-gradient(700px 700px at 50% 120%, rgba(255, 93, 115, 0.07), transparent 60%),
+    var(--bg);
+}
+
+/* ---------------- Layout ---------------- */
+
+.game-shell {
+  width: min(620px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.brand-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green), 0 0 24px rgba(93, 255, 155, 0.6);
+  animation: pulseDot 2.4s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* ---------------- HUD ---------------- */
+
+.hud {
+  display: flex;
+  align-items: stretch;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 104px;
+  padding: 8px 16px;
+  background: var(--panel);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.stat-label {
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-value {
+  font-size: 1.4rem;
+  font-weight: 700;
+  line-height: 1.15;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-value.bump {
+  animation: bump 0.32s ease;
+}
+
+@keyframes bump {
+  40% {
+    transform: scale(1.22);
+    color: var(--green);
+  }
+}
+
+#pauseBtn {
+  margin-left: auto;
+  align-self: center;
+}
+
+/* ---------------- Board ---------------- */
+
+.board-wrap {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #0a1727;
+  border: 1px solid var(--stroke);
+  box-shadow:
+    0 40px 80px -40px rgba(0, 0, 0, 0.9),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  isolation: isolate;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+}
+
+/* ---------------- Overlays ---------------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  padding: clamp(16px, 5vw, 32px);
+  text-align: center;
+  background: rgba(3, 9, 16, 0.68);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-card {
+  max-width: 400px;
+  animation: rise 0.45s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--cyan);
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(2.6rem, 9vw, 3.8rem);
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+h1 .accent {
+  color: var(--green);
+  text-shadow: 0 0 24px rgba(93, 255, 155, 0.65);
+}
+
+h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.7rem, 6vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+
+.lede {
+  max-width: 34ch;
+  margin: 14px auto 22px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.lede strong {
+  color: var(--text);
+}
+
+.final-score {
+  margin: 0 0 20px;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--green);
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 30px rgba(93, 255, 155, 0.45);
+}
+
+.tiny {
+  margin: 16px 0 0;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+kbd {
+  padding: 2px 6px;
+  font: inherit;
+  font-size: 0.72rem;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-bottom-width: 2px;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.overlay-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+/* ---------------- Buttons ---------------- */
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease, opacity 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn-primary {
+  color: #052012;
+  background: linear-gradient(135deg, #6bffa8, #28d17c);
+  box-shadow:
+    0 10px 24px -10px rgba(60, 255, 150, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-primary:hover {
+  box-shadow:
+    0 14px 30px -10px rgba(60, 255, 150, 0.7),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-ghost {
+  color: var(--text);
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(140, 200, 255, 0.2);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-ghost:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.btn:focus-visible,
+.dpad-btn:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* ---------------- D-pad ---------------- */
+
+.dpad {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    ". up ."
+    "left mid right"
+    ". down .";
+  gap: 10px;
+  width: min(220px, 64%);
+  margin: 6px auto 0;
+}
+
+.dpad-btn {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: 1.05rem;
+  color: var(--text);
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+  border-radius: 16px;
+  border: 1px solid var(--stroke);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+  transition: transform 0.12s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease;
+}
+
+.dpad-btn.up    { grid-area: up; }
+.dpad-btn.down  { grid-area: down; }
+.dpad-btn.left  { grid-area: left; }
+.dpad-btn.right { grid-area: right; }
+
+.dpad-btn:hover {
+  border-color: rgba(93, 255, 155, 0.5);
+  color: var(--green);
+}
+
+.dpad-btn:active,
+.dpad-btn.is-pressed {
+  transform: scale(0.93);
+  border-color: var(--green);
+  color: var(--green);
+  background: rgba(93, 255, 155, 0.12);
+  box-shadow:
+    0 0 22px rgba(93, 255, 155, 0.25),
+    inset 0 0 12px rgba(93, 255, 155, 0.08);
+}
+
+.dpad-mid {
+  grid-area: mid;
+  place-self: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------------- Footer hint ---------------- */
+
+.hint {
+  margin: 0;
+  font-size: 0.76rem;
+  text-align: center;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+/* ---------------- Responsive tweaks ---------------- */
+
+@media (max-width: 520px) {
+  .stat {
+    min-width: 88px;
+    padding: 7px 13px;
+  }
+
+  .stat-value {
+    font-size: 1.2rem;
+  }
+
+  .dpad {
+    width: min(210px, 68%);
+  }
+
+  .lede {
+    font-size: 0.9rem;
+  }
+}

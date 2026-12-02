@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Classic Snake game built with HTML5 Canvas and vanilla JavaScript." />
+  <title>Snake · Arrow Button Edition</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="game-shell">
+    <div class="brand">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>Snake · Canvas Arcade</span>
+    </div>
+
+    <header class="hud">
+      <div class="stat">
+        <span class="stat-label">Score</span>
+        <span class="stat-value" id="score" aria-live="polite">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Best</span>
+        <span class="stat-value" id="best">0</span>
+      </div>
+      <button class="btn btn-ghost" id="pauseBtn" type="button" disabled>Pause</button>
+    </header>
+
+    <div class="board-wrap">
+      <canvas id="gameCanvas" width="600" height="600" aria-label="Snake game board"></canvas>
+
+      <!-- Start screen -->
+      <div class="overlay" id="startOverlay">
+        <div class="overlay-card">
+          <p class="eyebrow">Arrow Button Edition</p>
+          <h1>Snake<span class="accent">.</span></h1>
+          <p class="lede">
+            Steer with the <strong>arrow keys</strong> or the <strong>on-screen pad</strong>.
+            Eat the glowing fruit, grow longer, and avoid the walls and your own tail.
+          </p>
+          <button class="btn btn-primary" id="startBtn" type="button">Start Game</button>
+          <p class="tiny">Press <kbd>Space</kbd> to pause · <kbd>Enter</kbd> to start</p>
+        </div>
+      </div>
+
+      <!-- Pause screen -->
+      <div class="overlay hidden" id="pauseOverlay">
+        <div class="overlay-card">
+          <p class="eyebrow">Take a breath</p>
+          <h2>Paused</h2>
+          <p class="lede">The snake is waiting for you.</p>
+          <div class="overlay-actions">
+            <button class="btn btn-primary" id="resumeBtn" type="button">Resume</button>
+            <button class="btn btn-ghost" id="restartFromPauseBtn" type="button">Restart</button>
+          </div>
+          <p class="tiny">Or press <kbd>Space</kbd></p>
+        </div>
+      </div>
+
+      <!-- Game over screen -->
+      <div class="overlay hidden" id="gameOverOverlay">
+        <div class="overlay-card">
+          <p class="eyebrow">Run over</p>
+          <h2 id="gameOverTitle">Game Over</h2>
+          <p class="lede">Final score</p>
+          <p class="final-score" id="finalScore">0</p>
+          <button class="btn btn-primary" id="restartBtn" type="button">Play Again</button>
+          <p class="tiny">Or press <kbd>Enter</kbd></p>
+        </div>
+      </div>
+    </div>
+
+    <div class="dpad" aria-label="On-screen direction controls">
+      <button class="dpad-btn up" data-dir="up" type="button" aria-label="Move up">▲</button>
+      <button class="dpad-btn left" data-dir="left" type="button" aria-label="Move left">◀</button>
+      <div class="dpad-mid" aria-hidden="true"></div>
+      <button class="dpad-btn right" data-dir="right" type="button" aria-label="Move right">▶</button>
+      <button class="dpad-btn down" data-dir="down" type="button" aria-label="Move down">▼</button>
+    </div>
+
+    <p class="hint">Arrow keys / WASD to move · Space to pause</p>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
